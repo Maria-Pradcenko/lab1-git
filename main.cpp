@@ -7,6 +7,10 @@ double finalSpeed(double v0, double a, double t) {
     return v0 + a * t;
 }
 
+double displacement(double v0, double a, double t) {
+    return v0 * t + (a * t * t) / 2.0;
+}
+
 int main() {
     int choice;
     double v0, a, t;
@@ -14,6 +18,7 @@ int main() {
     do {
         cout << "\n=== Вариант 22: Равноускоренное движение ===\n";
         cout << "1. Конечная скорость\n";
+        cout << "2. Перемещение\n";
         cout << "0. Выход\n";
         cout << "Выберите пункт: ";
         cin >> choice;
@@ -23,6 +28,11 @@ int main() {
             cout << "Введите v0, a и t: ";
             cin >> v0 >> a >> t;
             cout << "Конечная скорость = " << finalSpeed(v0, a, t) << "\n";
+            break;
+        case 2:
+            cout << "Введите v0, a и t: ";
+            cin >> v0 >> a >> t;
+            cout << "Перемещение = " << displacement(v0, a, t) << "\n";
             break;
         case 0:
             cout << "Работа завершена.\n";
